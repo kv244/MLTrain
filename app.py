@@ -875,6 +875,11 @@ def sitemap():
         '<changefreq>weekly</changefreq>'
         '<priority>1.0</priority>'
         '</url>'
+        '<url>'
+        '<loc>https://c4star.com/map</loc>'
+        '<changefreq>daily</changefreq>'
+        '<priority>0.6</priority>'
+        '</url>'
         '</urlset>'
     )
     return app.response_class(xml, mimetype="application/xml")
