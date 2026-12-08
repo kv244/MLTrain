@@ -885,6 +885,11 @@ def robots():
     txt = "User-agent: *\nAllow: /\nSitemap: https://c4star.com/sitemap.xml\n"
     return app.response_class(txt, mimetype="text/plain")
 
+@app.route("/googlee2596e999cbc4618.html")
+@limiter.exempt
+def google_verification():
+    return app.send_static_file("googlee2596e999cbc4618.html")
+
 # Simple 5-minute in-memory cache so every page load doesn't bill a BQ query
 _stats_cache = {"data": None, "expires": 0}
 _stats_cache_lock = threading.Lock()
