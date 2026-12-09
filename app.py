@@ -1,3 +1,5 @@
+"""app.py — Flask web server for c4star.com: serves the Connect 4 UI, OpenVINO MCTS move/hint/analysis APIs, BigQuery analytics, player map, and admin dashboard."""
+
 import os
 import glob
 import contextlib

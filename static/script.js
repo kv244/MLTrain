@@ -1,3 +1,5 @@
+// script.js — Connect 4 frontend: board rendering, AI move/hint/rating requests, audio, and modals.
+
 // Game State
 const ROWS = 6;
 const COLS = 7;

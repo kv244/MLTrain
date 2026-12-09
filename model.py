@@ -1,3 +1,5 @@
+"""model.py — AlphaNet dual-headed PyTorch ResNet (policy logits + scalar value) for Connect 4."""
+
 import torch.nn as nn
 import torch.nn.functional as F
 

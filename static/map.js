@@ -1,3 +1,4 @@
+// map.js — Renders the /map world canvas and country visitor/game table from /api/country_stats.
 (function () {
     "use strict";
     var canvas = document.getElementById("map");

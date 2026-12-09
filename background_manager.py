@@ -1,3 +1,5 @@
+"""background_manager.py — Periodically regenerates static/cyberpunk_bg.png using Gemini and Imagen 4.0."""
+
 import logging
 import os
 import time
