@@ -895,6 +895,11 @@ def robots():
 def google_verification():
     return app.send_static_file("googlee2596e999cbc4618.html")
 
+@app.route("/favicon.ico")
+@limiter.exempt
+def favicon():
+    return app.send_static_file("favicon.svg")
+
 # Simple 5-minute in-memory cache so every page load doesn't bill a BQ query
 _stats_cache = {"data": None, "expires": 0}
 _stats_cache_lock = threading.Lock()
