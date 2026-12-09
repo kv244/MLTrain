@@ -1160,6 +1160,32 @@ For now, two prominent corners are very Manga-style. */
     .seo-footer { display: none; }
 }
 
+.project-links-footer {
+    width: 100%;
+    max-width: 900px;
+    margin: 1rem auto 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+.project-links-footer a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    text-decoration: none;
+    background: rgba(10, 10, 25, 0.45);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.project-links-footer a:hover {
+    color: #fff;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+
 /* --- Mobile Responsiveness (MAX-WIDTH: 600PX) --- */
 @media (max-width: 600px) {
     body {
