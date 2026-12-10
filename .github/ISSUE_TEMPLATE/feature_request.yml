@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an enhancement for c4star.com or the Connect 4 AI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the feature
+      description: What would you like to see added or improved?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Why is this useful?
+      description: Optional context or motivation.
