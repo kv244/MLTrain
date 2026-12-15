@@ -1110,7 +1110,7 @@ async function initWelcomeMessage() {
             // browser fetches a fresh copy whenever a new image is generated.
             if (info.bg_mtime) {
                 document.body.style.background =
-                    `linear-gradient(rgba(5,5,20,0.6),rgba(5,5,20,0.6)), url('/static/cyberpunk_bg.png?v=${info.bg_mtime}')`;
+                    `linear-gradient(rgba(5,5,20,0.6),rgba(5,5,20,0.6)), url('/static/cyberpunk_bg.webp?v=${info.bg_mtime}')`;
                 document.body.style.backgroundSize      = 'cover';
                 document.body.style.backgroundPosition  = 'center';
                 document.body.style.backgroundAttachment = 'fixed';

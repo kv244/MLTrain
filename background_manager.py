@@ -1,4 +1,4 @@
-"""background_manager.py — Periodically regenerates static/cyberpunk_bg.png using Gemini and Imagen 4.0."""
+"""background_manager.py — Periodically regenerates static/cyberpunk_bg.webp using Gemini and Imagen 4.0."""
 
 import logging
 import os
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 load_dotenv(pathlib.Path(__file__).parent / ".env")
 
 # Configuration
-BG_PATH    = pathlib.Path("static/cyberpunk_bg.png").resolve()
+BG_PATH    = pathlib.Path("static/cyberpunk_bg.webp").resolve()
 LOCATION   = "us-central1"
 
 def is_background_stale(days=7):
@@ -70,7 +70,7 @@ def update_background():
         # 3. Save the image atomically
         tmp_path = BG_PATH.with_suffix(".tmp")
         # response.generated_images[0].image is a PIL.Image if Pillow is installed
-        res_image.generated_images[0].image.save(str(tmp_path))
+        res_image.generated_images[0].image.save(str(tmp_path), format="WEBP", quality=82, method=6)
         tmp_path.replace(BG_PATH)
         
         logger.info("Background updated successfully.")

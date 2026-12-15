@@ -35,7 +35,7 @@
 body {
     background:
         linear-gradient(rgba(5, 5, 20, 0.6), rgba(5, 5, 20, 0.6)),
-        url('/static/cyberpunk_bg.png');
+        url('/static/cyberpunk_bg.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

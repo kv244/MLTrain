@@ -71,7 +71,7 @@ jobs:
 
             # Discard any local modifications to the dynamically generated background image
             # to avoid merge conflicts during deployment.
-            git checkout -- static/cyberpunk_bg.png || true
+            git checkout -- static/cyberpunk_bg.webp || true
             git pull origin main
 
             python3 -m venv .venv --system-site-packages 2>/dev/null || true
