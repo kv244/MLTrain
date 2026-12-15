@@ -29,16 +29,21 @@ load_dotenv(pathlib.Path(__file__).parent / ".env")
 
 
 def _setup_logging():
-    """Wire Python's logging to Google Cloud Logging when running on GCP.
-    Falls back to stderr basicConfig for local dev / missing package."""
-    try:
-        import google.cloud.logging as cloud_logging
-        cloud_logging.Client().setup_logging()
-    except Exception:
-        logging.basicConfig(
-            level=logging.INFO,
-            format="%(asctime)s %(name)s %(levelname)s %(message)s",
-        )
+    """Configure stderr logging immediately, then wire Google Cloud Logging in
+    the background so metadata/auth retries never block Gunicorn startup."""
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(name)s %(levelname)s %(message)s",
+    )
+
+    def _attach_cloud_logging():
+        try:
+            import google.cloud.logging as cloud_logging
+            cloud_logging.Client().setup_logging()
+        except Exception:
+            pass
+
+    threading.Thread(target=_attach_cloud_logging, daemon=True).start()
 
 
 _setup_logging()
@@ -1115,7 +1120,7 @@ def welcome_strings():
             model="gemini-2.5-flash",
             contents=prompt,
             config=genai_types.GenerateContentConfig(
-                http_options=genai_types.HttpOptions(timeout=15000)
+                http_options=genai_types.HttpOptions(timeout=4000)
             )
         )
         text = response.text.strip()
@@ -1483,7 +1488,7 @@ def _gen_kofi_tagline():
                 "Example output: You crushed it! Fuel the dev ☕"
             ),
             config=genai_types.GenerateContentConfig(
-                http_options=genai_types.HttpOptions(timeout=15000)
+                http_options=genai_types.HttpOptions(timeout=4000)
             )
         )
         # Find the first line that contains ☕ to skip any preamble Gemini adds
