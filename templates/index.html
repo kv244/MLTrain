@@ -83,21 +83,8 @@
             {% endif %}
         </header>
 
-        <!-- Settings Panel -->
+        <!-- Settings Panel (compact quick-start bar + collapsible advanced options) -->
         <div class="control-panel">
-            <div class="control-group">
-                <button id="btnToggleAudio" class="btn-icon">
-                    <span class="icon">♪</span> Soundtrack: OFF
-                </button>
-            </div>
-
-            <div class="control-group">
-                <label for="modelSelect">Engine Version</label>
-                <select id="modelSelect" class="styled-select">
-                    <option value="">Loading models...</option>
-                </select>
-            </div>
-
             <div class="control-group">
                 <label for="difficultySelect">AI Difficulty</label>
                 <select id="difficultySelect" class="styled-select">
@@ -108,31 +95,49 @@
                 <p id="difficultyHint" class="control-hint"></p>
             </div>
 
-            <div class="control-group">
-                <label for="simsSlider">Think Intensity: <span id="simsLabel">400</span> sims</label>
-                <input type="range" id="simsSlider" class="sims-slider" min="100" max="2000" step="100" value="400">
-                <p class="control-hint">100 = fastest &nbsp;·&nbsp; 2000 = strongest (slower)</p>
-            </div>
-
-            <div class="control-group">
-                <label for="ratingsToggle" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
-                    <input type="checkbox" id="ratingsToggle" checked>
-                    Rate my moves (stars &amp; commentary)
-                </label>
-                <p class="control-hint">Rated in the background after the AI replies. Turn off to save server time.</p>
+            <div class="control-group control-group-audio">
+                <button id="btnToggleAudio" class="btn-icon">
+                    <span class="icon">♪</span> Soundtrack: OFF
+                </button>
             </div>
 
             <!-- Start Game Controls -->
-             <div class="action-buttons">
+            <div class="action-buttons">
                 <button id="btnPlayerFirst" class="btn primary-btn">You Play First</button>
                 <button id="btnAiFirst" class="btn secondary-btn">AI Plays First</button>
-             </div>
+            </div>
+
+            <details class="advanced-settings">
+                <summary>⚙ Advanced AI Settings</summary>
+                <div class="advanced-grid">
+                    <div class="control-group">
+                        <label for="modelSelect">Engine Version</label>
+                        <select id="modelSelect" class="styled-select">
+                            <option value="">Loading models...</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="simsSlider">Think Intensity: <span id="simsLabel">400</span> sims</label>
+                        <input type="range" id="simsSlider" class="sims-slider" min="100" max="2000" step="100" value="400">
+                        <p class="control-hint">100 = fastest &nbsp;·&nbsp; 2000 = strongest (slower)</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="ratingsToggle" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                            <input type="checkbox" id="ratingsToggle" checked>
+                            Rate my moves (stars &amp; commentary)
+                        </label>
+                        <p class="control-hint">Rated in the background after the AI replies. Turn off to save server time.</p>
+                    </div>
+                </div>
+            </details>
         </div>
 
-        <!-- Main Game Area — placed immediately after settings so it's visible without scrolling -->
-        <main class="board-container hidden" id="boardArea">
+        <!-- Main Game Area — visible immediately so visitors can drop a piece right away -->
+        <main class="board-container" id="boardArea">
             <div class="status-bar" id="statusBar">
-                <h2>Choose a column to play!</h2>
+                <h2>Drop a piece in any column to play!</h2>
                 <div id="assessmentContainer" class="assessment-container"></div>
                 <div id="gameSummaryContainer" class="game-summary-container"></div>
                 <div class="player-turn-badge" id="turnBadge">Your Turn</div>

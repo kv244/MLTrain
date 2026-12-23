@@ -44,6 +44,16 @@ def main():
                 time.sleep(0.2)
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--no-sandbox"])
+            # 0. Instant-play: board is visible on arrival and clicking a column starts immediately
+            page = browser.new_page(viewport={"width": 393, "height": 852}, has_touch=True, is_mobile=True)
+            page.goto(BASE + "/", wait_until="domcontentloaded")
+            page.wait_for_timeout(800)
+            page.click('.column[data-col="3"]')
+            page.wait_for_function("document.querySelectorAll('.chip-2').length >= 1", timeout=15000)
+            instant_pieces = page.evaluate("document.querySelectorAll('.chip-1, .chip-2').length")
+            check("instant-play works on page load without clicking Start", instant_pieces >= 2, f"pieces={instant_pieces}")
+            page.close()
+
             for h in (852, 700):
                 page = browser.new_page(viewport={"width": 393, "height": h}, has_touch=True, is_mobile=True)
                 page.goto(BASE + "/", wait_until="domcontentloaded")

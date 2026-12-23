@@ -119,11 +119,49 @@ body::after {
 .control-panel {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
     background: rgba(0, 0, 0, 0.1);
-    padding: 1.5rem;
+    padding: 1.25rem;
     border-radius: 12px;
+}
+
+.control-group-audio {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.advanced-settings {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.75rem;
+}
+
+.advanced-settings summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted, #94a3b8);
+    user-select: none;
+    list-style: none;
+}
+
+.advanced-settings summary::-webkit-details-marker {
+    display: none;
+}
+
+.advanced-settings[open] summary {
+    color: var(--neon-cyan, #00f3ff);
+    margin-bottom: 1rem;
+}
+
+.advanced-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
 }
 
 /* Secondary controls panel — sits below the board (Hint / Undo / Stats) */

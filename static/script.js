@@ -166,6 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('btnPlayerFirst').addEventListener('click', () => startGame(1));
     document.getElementById('btnAiFirst').addEventListener('click', () => startGame(-1));
     _btnReset.addEventListener('click', () => startGame(humanPlayer));
+
+    // Render an immediately playable board on arrival (auto-starts as Player 1 on first click)
+    initBoard();
+    _board.classList.add(CHIP_STYLES[Math.floor(Math.random() * CHIP_STYLES.length)]);
+    updateTurnUI();
 });
 
 async function loadModels() {
@@ -287,9 +292,18 @@ function startGame(human_role) {
 
 async function handleColumnClick(c) {
     if (gameOver || currentPlayer !== humanPlayer) return;
+    if (!_modelSelect.value) {
+        alert("Please wait for models to load or ensure .onnx files exist.");
+        return;
+    }
 
     // Check if row 0 (top) is empty
     if (board[0][c] !== 0) return;
+
+    // Lock difficulty/intensity once the first move is played (covers instant-play before Start)
+    _difficultySelect.disabled = true;
+    const _simsSliderEl = document.getElementById('simsSlider');
+    if (_simsSliderEl) _simsSliderEl.disabled = true;
 
     // Cancel the pending auto-hint timer (prevents stale hint from firing mid-assessment)
     if (_hintTimerId !== null) {
