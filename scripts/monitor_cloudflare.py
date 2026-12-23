@@ -25,9 +25,11 @@ def _http_json(url: str, method: str = "GET", payload: dict | None = None, heade
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         req_headers.setdefault("Content-Type", "application/json")
+    if not url.startswith(("https://", "http://")):
+        raise ValueError(f"Unsupported URL scheme: {url}")
     req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:  # nosec B310
             body = resp.read().decode("utf-8", errors="replace")
             return resp.status, json.loads(body)
     except urllib.error.HTTPError as exc:
