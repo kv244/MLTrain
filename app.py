@@ -1455,7 +1455,7 @@ if _initial_models:
     logger.info("Pre-loading model: %s", _initial_models[0])
     get_model(_initial_models[0])
 
-# Generate a fresh coffee-button tagline on each restart via Gemini.
+# Use the daily deterministic fallback tagline (Gemini tagline generation disabled).
 _KOFI_FALLBACKS = [
     "☕ You beat the AI — fuel the dev!",
     "☕ The AI is sulking. Cheer it up with a coffee?",
@@ -1473,51 +1473,6 @@ def _pick_fallback():
     return _KOFI_FALLBACKS[seed % len(_KOFI_FALLBACKS)]
 
 _kofi_tagline = _pick_fallback()
-
-def _gen_kofi_tagline():
-    global _kofi_tagline
-    if not gemini_client:
-        return
-    try:
-        resp = gemini_client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=(
-                "Output ONLY a single short witty line (max 10 words, no quotes, no preamble) "
-                "inviting someone to buy the developer a coffee after beating a Connect 4 AI. "
-                "Must include the ☕ emoji. Never say 'buy me a coffee'. "
-                "Example output: You crushed it! Fuel the dev ☕"
-            ),
-            config=genai_types.GenerateContentConfig(
-                http_options=genai_types.HttpOptions(timeout=4000)
-            )
-        )
-        # Find the first line that contains ☕ to skip any preamble Gemini adds
-        lines = [l.strip() for l in resp.text.splitlines() if '☕' in l and l.strip()]
-        line = lines[0] if lines else resp.text.strip().splitlines()[0].strip()
-        if line:
-            _kofi_tagline = line
-            logger.info("Kofi tagline: %s", _kofi_tagline)
-    except Exception as exc:
-        logger.warning("Kofi tagline generation failed (using fallback): %s", exc)
-
-threading.Thread(target=_gen_kofi_tagline, daemon=True).start()
-
-# Startup check for stale background image — reuses _bg_update_state so the
-# admin "running" guard blocks concurrent manual triggers during boot.
-if background_manager.is_background_stale():
-    logger.info("Stale background detected, triggering update...")
-    def _safe_bg_update():
-        _bg_update_state["running"] = True
-        _bg_update_state["last_result"] = None
-        try:
-            ok = background_manager.update_background()
-            _bg_update_state["last_result"] = "ok" if ok else "error"
-        except Exception as e:
-            logger.error("Background update failed: %s", e)
-            _bg_update_state["last_result"] = "error"
-        finally:
-            _bg_update_state["running"] = False
-    threading.Thread(target=_safe_bg_update, daemon=True).start()
 
 if __name__ == "__main__":
     os.makedirs("templates", exist_ok=True)
