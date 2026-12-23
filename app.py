@@ -1120,7 +1120,7 @@ def welcome_strings():
             model="gemini-2.5-flash",
             contents=prompt,
             config=genai_types.GenerateContentConfig(
-                http_options=genai_types.HttpOptions(timeout=4000)
+                http_options=genai_types.HttpOptions(timeout=15000)
             )
         )
         text = response.text.strip()
