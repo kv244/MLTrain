@@ -894,7 +894,19 @@ def sitemap():
 @app.route("/robots.txt")
 @limiter.exempt
 def robots():
-    txt = "User-agent: *\nAllow: /\nSitemap: https://c4star.com/sitemap.xml\n"
+    txt = (
+        "User-agent: GPTBot\n"
+        "User-agent: CCBot\n"
+        "User-agent: ClaudeBot\n"
+        "User-agent: Bytespider\n"
+        "User-agent: Google-Extended\n"
+        "Disallow: /\n\n"
+        "User-agent: *\n"
+        "Disallow: /api/\n"
+        "Disallow: /admin\n"
+        "Allow: /\n"
+        "Sitemap: https://c4star.com/sitemap.xml\n"
+    )
     return app.response_class(txt, mimetype="text/plain")
 
 @app.route("/googlee2596e999cbc4618.html")
