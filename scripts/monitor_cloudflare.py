@@ -36,7 +36,7 @@ def _http_json(url: str, method: str = "GET", payload: dict | None = None, heade
 
 
 def run_synthetic_probe() -> list[str]:
-    """Verify GET /api/info and POST /api/move succeed through Cloudflare."""
+    """Verify GET /api/info, GET /api/models, and POST /api/move succeed through Cloudflare."""
     errors = []
 
     try:
@@ -45,20 +45,34 @@ def run_synthetic_probe() -> list[str]:
     except Exception as exc:
         errors.append(f"Synthetic /api/info failed: {exc}")
 
-    move_payload = {
-        "board": [[0] * 7 for _ in range(6)],
-        "current_player": 1,
-        "simulations": 10,
-        "difficulty": "hard",
-    }
+    model_name = None
     try:
-        status, move = _http_json(f"{BASE_URL}/api/move", method="POST", payload=move_payload)
-        if "move" not in move:
-            errors.append(f"Synthetic /api/move missing 'move' key: {move}")
+        status, models_data = _http_json(f"{BASE_URL}/api/models")
+        models = models_data.get("models") if isinstance(models_data, dict) else models_data
+        if not models:
+            errors.append(f"Synthetic /api/models returned empty list: {models_data}")
         else:
-            print(f"[probe] POST /api/move -> HTTP {status} (move={move.get('move')})")
+            model_name = models[0]
+            print(f"[probe] GET /api/models -> HTTP {status} (using {model_name})")
     except Exception as exc:
-        errors.append(f"Synthetic /api/move failed: {exc}")
+        errors.append(f"Synthetic /api/models failed: {exc}")
+
+    if model_name:
+        move_payload = {
+            "model": model_name,
+            "board": [[0] * 7 for _ in range(6)],
+            "current_player": 1,
+            "simulations": 10,
+            "difficulty": "hard",
+        }
+        try:
+            status, move = _http_json(f"{BASE_URL}/api/move", method="POST", payload=move_payload)
+            if "move" not in move:
+                errors.append(f"Synthetic /api/move missing 'move' key: {move}")
+            else:
+                print(f"[probe] POST /api/move -> HTTP {status} (move={move.get('move')})")
+        except Exception as exc:
+            errors.append(f"Synthetic /api/move failed: {exc}")
 
     return errors
 
