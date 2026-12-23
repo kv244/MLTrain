@@ -8,6 +8,8 @@ on:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    env:
+      HAS_GCP_SA_KEY: ${{ secrets.GCP_SA_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -16,13 +18,13 @@ jobs:
           python-version: '3.12'
 
       - name: Optional GCP auth for Cloud Logging alerts
-        if: ${{ secrets.GCP_SA_KEY != '' }}
+        if: env.HAS_GCP_SA_KEY == 'true'
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
       - name: Install google-cloud-logging (when GCP_SA_KEY is set)
-        if: ${{ secrets.GCP_SA_KEY != '' }}
+        if: env.HAS_GCP_SA_KEY == 'true'
         run: pip install google-cloud-logging
 
       - name: Run synthetic probe & Cloudflare GraphQL check
